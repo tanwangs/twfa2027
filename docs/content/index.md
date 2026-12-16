@@ -4,15 +4,6 @@ title: "Home"
 # Introduction
 <div class="profile-section" markdown>
 
-<!-- ── Profile Photo ─────────────────────────────────────────
-     To embed a photo from Google Drive:
-     1. Upload your photo to Google Drive
-     2. Right-click → Share → "Anyone with the link"
-     3. Copy the FILE ID from the share link
-        (e.g., https://drive.google.com/file/d/FILE_ID/view)
-     4. Replace YOUR_FILE_ID below
-     ──────────────────────────────────────────────────────── -->
-
 <img class="profile-photo" src="https://drive.google.com/thumbnail?id=1u1_Mebw0WiAgEy98OZ64ls9IW0oCBlAh&sz=w400" alt="Profile Photo">
 
 
@@ -51,9 +42,9 @@ I'm a student studying in the 10th grade at The Royal Academy. I am interested i
 
 
 ## Fab Academy Project Proposal
-Here is the documentation on my main project idea, the :
+Here is the documentation on my project ideas:
 
-[Get Started](./getting-started/index.md){ .md-button .md-button--primary }
+[Projects](./projects/index.md){ .md-button .md-button--primary }
 
 
 
