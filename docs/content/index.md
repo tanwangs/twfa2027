@@ -1,42 +1,59 @@
 ---
 title: "Home"
 ---
-# Zensical Docs Template
-This is a Zensical Docs Template repository. It includes GitHub and GitLab CI workflows to easily publish pages.
+# Introduction
+<div class="profile-section" markdown>
 
-[Zensical Documentation](https://zensical.org/){ .md-button }
+<!-- ── Profile Photo ─────────────────────────────────────────
+     To embed a photo from Google Drive:
+     1. Upload your photo to Google Drive
+     2. Right-click → Share → "Anyone with the link"
+     3. Copy the FILE ID from the share link
+        (e.g., https://drive.google.com/file/d/FILE_ID/view)
+     4. Replace YOUR_FILE_ID below
+     ──────────────────────────────────────────────────────── -->
 
-## Quick Start
-To use this template, install [Copier](https://copier.readthedocs.io/en/stable/) and invoke:
-
-```shell
-copier copy gh:virtlink/zensical-docs-template my-docs-repo
-```
-
-where `my-docs-repo` is the name of the directory where you want to create the new documentation repository. Install [Mise](https://mise.jdx.dev/) to build the documentation:
-
-```shell
-cd docs/
-```
-```shell
-mise run build
-```
-
-To preview changes locally:
-
-```shell
-mise run serve
-```
-
-Mise installs UV, which installs the required Python version and project dependencies.
-
-Navigate to [localhost:8000](http://localhost:8000/) to see the documentation. The local documentation is automatically reloaded when changes occur. Changes pushed to the `main` branch are automatically deployed on GitHub and GitLab.
+<img class="profile-photo" src="https://drive.google.com/thumbnail?id=1u1_Mebw0WiAgEy98OZ64ls9IW0oCBlAh&sz=w400" alt="Profile Photo">
 
 
-## Getting Started
-Here is more documentation on how to use this template:
+<div class="profile-info" markdown>
 
-[Get Started](./getting-started/index.md){ .md-button .md-button--primary }
+## Tandin Wangyel
+
+**The Royal Academy** — Student
+
+> _"Always be curious."_
+
+I'm a student studying in the 10th grade at The Royal Academy. I am interested in the concept of astronomy and technology. My hobbies include reading comics and playing volleyball.
+
+</div>
+
+</div>
+
+<div markdown>
+
+</div>
+
+## 🌟 Interests
+
+- 🔬 **Science** — Study of the natural world through observation.
+- 🌌 **Astronomy** — Study of celestial objects, space, and the physical universe
+- 🏐 **Volleyball** — A team sport where two teams hit a ball back and forth across a high net using their hands and arms.
+
+<hr class="section-divider">
+
+## 📬 Contact
+
+| Platform | Link |
+|----------|------|
+| LinkedIn | [N/A](https://linkedin.com/in/yourusername) |
+| Email | [tandin.wangyel2023@academy.bt](mailto:tandin.wangyel2023@academy.bt) |
+
+
+## Fab Academy Project Proposal
+Here is the documentation on my main project idea, the :
+
+[Get Started](./projects/index.md){ .md-button .md-button--primary }
 
 
 
