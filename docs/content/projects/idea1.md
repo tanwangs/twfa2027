@@ -37,22 +37,22 @@ Using an `ESP32-WROOM-32D`, an ultrasonic sensor, and a DIY optical turbidity pr
 
 ### Pinout Mapping (`ESP32-WROOM-32D`)
 
-| ESP32 Pin | Pin # | Signal Net | Connected Component | Notes / Conditioning |
-| :--- | :---: | :--- | :--- | :--- |
-| **`3V3`** | 2 | `+3.3V` | Regulated Logic Rail | Fed by `V-REG 3.3 150mA` with decoupling capacitor to `GND` |
-| **`GND`** | 1, 15, 38 | `GND` | Common Ground | Tied to common ground copper pour |
-| **`EN`** | 3 | `RESET` | Reset Tactile Button | `10 kΩ` pull-up to `+3.3V`; button pulls to `GND` |
-| **`IO0`** | 25 | `BOOT_SW` | Boot/Flash Tactile Button | `10 kΩ` pull-up to `+3.3V`; button pulls to `GND` for programming |
-| **`TXD0` (`IO1`)** | 35 | `UART_TX` | FTDI `1x6` Header | Connects to programmer `RX` |
-| **`RXD0` (`IO3`)** | 34 | `UART_RX` | FTDI `1x6` Header | Connects to programmer `TX` |
-| **`IO34` (`ADC1`)** | 6 | `TURBIDITY_IN` | IR Photodiode Receiver | Emitter to `IO34` with `10 kΩ` pull-down to `GND` |
-| **`IO25`** | 10 | `US_TRIG` | HC-SR04 `TRIG` | Direct `3.3V` trigger signal |
-| **`IO26`** | 11 | `US_ECHO` | HC-SR04 `ECHO` | `4.99 kΩ` / `10 kΩ` voltage divider (`5V` → `3.33V`) |
-| **`IO27`** | 12 | `SERVO_PWM` | SG90 Micro-Servo Signal | PWM output driving the dial pointer |
-| **`IO14`** | 13 | `LED_GREEN` | Green Status LED | Through `499 Ω` current-limiting resistor (`FULL / CLEAN`) |
-| **`IO32`** | 8 | `LED_BLUE` | Blue Status LED | Through `499 Ω` current-limiting resistor (`REFILL`) |
-| **`IO33`** | 9 | `LED_RED` | Red Status LED | Through `499 Ω` current-limiting resistor (`CLEAN FILTER`) |
-| **`IO13`** | 16 | `CAL_BTN` | Calibration Button | Pulls to `GND` (`INPUT_PULLUP`) to set baseline thresholds |
+| ESP32 Pin | Pin # | Signal Net | Connected Component |
+| :--- | :---: | :--- | :--- |
+| **`3V3`** | 2 | `+3.3V` | Regulated Logic Rail |
+| **`GND`** | 1, 15, 38 | `GND` | Common Ground |
+| **`EN`** | 3 | `RESET` | Reset Tactile Button |
+| **`IO0`** | 25 | `BOOT_SW` | Boot/Flash Tactile Button |
+| **`TXD0` (`IO1`)** | 35 | `UART_TX` | FTDI `1x6` Header |
+| **`RXD0` (`IO3`)** | 34 | `UART_RX` | FTDI `1x6` Header |
+| **`IO34` (`ADC1`)** | 6 | `TURBIDITY_IN` | IR Photodiode Receiver |
+| **`IO25`** | 10 | `US_TRIG` | HC-SR04 `TRIG` |
+| **`IO26`** | 11 | `US_ECHO` | HC-SR04 `ECHO` |
+| **`IO27`** | 12 | `SERVO_PWM` | SG90 Micro-Servo Signal |
+| **`IO14`** | 13 | `LED_GREEN` | Green Status LED |
+| **`IO32`** | 8 | `LED_BLUE` | Blue Status LED |
+| **`IO33`** | 9 | `LED_RED` | Red Status LED |
+| **`IO13`** | 16 | `CAL_BTN` | Calibration Button |
 
 ### Required Components & Functions
 
