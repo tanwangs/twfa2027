@@ -53,7 +53,7 @@ I'm a student studying in the 10th grade at The Royal Academy. I am interested i
 ## Fab Academy Project Proposal
 Here is the documentation on my main project idea, the :
 
-[Get Started](./projects/index.md){ .md-button .md-button--primary }
+[Get Started](./getting-started/index.md){ .md-button .md-button--primary }
 
 
 
