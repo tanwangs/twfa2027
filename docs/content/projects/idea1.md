@@ -52,7 +52,7 @@ Using an `ESP32-WROOM-32D`, a distance sensor, and a DIY light-based water clari
 ### Iteration 1: Direct Wiring (Without Breadboard)
 The first circuit connects every sensor, resistor, LED, and button straight to the `ESP32` pins with no breadboard.
 
-![Circuit Design Iteration 1 - Direct Wiring Without Breadboard](../../images/design1.png)
+![Circuit Design Iteration 1 - Direct Wiring Without Breadboard](images/design1.png)
 
 #### Iteration 1 Pinout Mapping
 
@@ -74,7 +74,7 @@ The first circuit connects every sensor, resistor, LED, and button straight to t
 ### Iteration 2: With Breadboard (Final for Proposal)
 The second and final design adds a `Half-Size Breadboard` so power and ground wires stay neat, resistors and LEDs plug in cleanly, and the circuit is easier to test and troubleshoot.
 
-![Circuit Design Iteration 2 - With Half-Size Breadboard](![Circuit Design Iteration 2 - With Half-Size Breadboard](../../images/design2.png))
+![Circuit Design Iteration 2 - With Half-Size Breadboard](images/design2.png)
 
 #### Iteration 2 Pinout Mapping
 
