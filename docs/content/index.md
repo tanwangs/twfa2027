@@ -9,7 +9,7 @@ title: "Home"
 
 <div class="profile-info" markdown>
 
-## Tandin Wangyel
+## Name: Tandin Wangyel
 
 **The Royal Academy** — Student
 
