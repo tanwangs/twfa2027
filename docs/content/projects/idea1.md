@@ -31,13 +31,13 @@ Using an `ESP32-WROOM-32D`, a distance sensor, and a self made water clarity pro
 
 This is the design for my project:
 
-![3-D Design Final](../images/final.png)
+![3-D Design Final](images/final.png)
 
-![3-D Design Top](../images/designtop.png)
+![3-D Design Top](images/designtop.png)
 
-![3-D Design Side](../images/designside.png)
+![3-D Design Side](images/designside.png)
 
-![3-D Design Front](../images/designfront.png)
+![3-D Design Front](images/designfront.png)
 
 ---
 
