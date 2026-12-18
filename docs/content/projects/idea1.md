@@ -4,69 +4,359 @@ title: "Dormitory Water Filter & Tank Monitor"
 # Dormitory Water Filter & Tank Monitor
 
 ## Introduction
-The Dormitory Water Filter & Tank Monitor is a non-invasive, clamp-on smart lid designed for shared student drinking-water dispensers at The Royal Academy.
-Using an `ESP32-WROOM-32D`, an ultrasonic sensor, and a DIY optical turbidity probe, it displays real time water levels and filter health on a physical servo driven dial.
+The Dormitory Water Filter & Tank Monitor is a clamp-on, no-drill smart lid made for shared student drinking-water dispensers at Druk Gyalpo's Institute (DGI).
+Using an `ESP32-WROOM-32D`, a distance sensor, and a DIY light-based water clarity probe, it shows how much water is left and whether the filter needs cleaning on a moving dial pointer.
 
 ![Concept Sketch of the Dormitory Water Filter and Tank Monitor](images/water-monitor-sketch.png)
 
 ## Why I Selected It
-1. It solves a practical daily boarding-campus issue by preventing empty dispensers and alerting students before degraded filters affect water quality.
-2. It aligns directly with the Bhutan Baccalaureate's *Physical* and *Social Areas of Development* by supporting student health and sustainable campus resource management.
-3. Every required component is stocked in the DGI Fab Lab inventory and integrates cleanly across laser cutting, 3D printing, molding and casting, and PCB milling.
+1. It solves an everyday boarding-campus problem by preventing empty dispensers and warning students before a dirty filter affects drinking water.
+2. It matches the Bhutan Baccalaureate's *Physical* and *Social Areas of Development* by supporting student health and smarter use of shared campus resources.
+3. Every part is already available in the DGI Fab Lab and brings together laser cutting, 3D printing, molding and casting, and PCB milling in one project.
+
+---
+
+## Initial Sketches
+
+![Initial Sketch 1](images/initial-sketch-1.png)
+
+![Initial Sketch 2](images/initial-sketch-2.png)
+
+![Initial Sketch 3](images/initial-sketch-3.png)
 
 ---
 
 ## 3D Design
 
 ### What It Was Made Using
-* **3D Modeling Software:** Blender (configured in millimeter precision units for CAD-accurate assembly)
-* **Export Formats:** `.STL` (for 3D-printed mounts, probe housing, and silicone gasket mold) and `.SVG` / `.DXF` (for 2D laser-cut plywood and acrylic layers)
+* **3D Modeling Software:** Blender (set to millimeters so parts fit accurately)
+* **File Types Exported:** `.STL` (for 3D-printed mounts, water clarity probe body, and silicone seal mold) and `.SVG` / `.DXF` (for flat laser-cut plywood and acrylic layers)
 
-### Process of Making It
-1. **Electronic Component Clearance Modeling:** Set Blender's scene units to millimeters (`mm`) and created reference meshes for the custom `ESP32-WROOM-32D` PCB (`55 × 45 mm`), `Tower Pro SG90` micro-servo (`23 × 12.5 × 22 mm`), and `HC-SR04` ultrasonic module (`45 × 20 × 15 mm`) to verify internal fit and wire routing.
-2. **Stacked Circular Lid Enclosure:** Modeled a `140 mm` diameter multi-layer housing composed of `4 mm` rings—using Boolean difference modifiers to cut a `6.5 mm` center servo bore and three `5 mm` LED holes in the top dial plate, alongside cutouts in the internal mounting plate for the servo and PCB standoffs.
-3. **Underside Sensor Cradle & Forked Turbidity Probe:** Sculpted and extruded a snap-fit cradle beneath the bottom moisture barrier plate to hold the `HC-SR04` transducers facing downward, plus a U-shaped forked optical probe (`10 mm` water gap) with aligned `5.2 mm` pockets for the IR LED and photodiode and hollow internal wire channels.
-4. **Non-Invasive Rim Clamps & Gasket Mold:** Built two adjustable L-shaped side brackets with hexagonal nut traps for thumbscrew tightening onto container rims, along with a two-part circular mold for casting a waterproof silicone ring seal.
-5. **Fabrication File Export:** Exported the 3D-printed brackets, sensor cradle, forked probe, and gasket mold as watertight `.STL` meshes, and exported the flat 2D profiles of the lid layers and dial pointer arrow for laser cutting.
+### 3D Modeling Video
+
+<video controls width="100%">
+  <source src="videos/water-monitor-3d-design.mp4" type="video/mp4">
+  Your browser does not support the video tag. You can [download the video here](videos/water-monitor-3d-design.mp4).
+</video>
+
+*Video walkthrough of the 3D modeling process and assembly in Blender.*
 
 ---
 
 ## Circuit Design
 
-### Simulation & PCB Tools
-* **Circuit Simulation:** Wokwi (used to simulate the `ESP32`, `Ultrasonic Distance Sensor (HC-SR04)`, analog turbidity input, `Servo` dial sweep, and `LED` indicators before hardware assembly)
-* **PCB Design:** KiCad (used for schematic capture and single-sided `FR-1` board routing for the Roland SRM-20)
+### Tools Used
+* **Circuit Simulation:** Wokwi (used to test the `ESP32`, `Half-Size Breadboard`, `Ultrasonic Distance Sensor (HC-SR04)`, water clarity stand-in, `Servo` dial, and `LED`s before building)
+* **PCB Design:** KiCad (used to draw and route the single-sided `FR-1` circuit board for the Roland SRM-20)
 
-![Wokwi Simulation and ESP32-WROOM-32D Circuit Design](images/water-monitor-circuit.png)
+### Iteration 1: Direct Wiring (Without Breadboard)
+The first circuit connects every sensor, resistor, LED, and button straight to the `ESP32` pins with no breadboard.
 
-### Pinout Mapping (`ESP32-WROOM-32D`)
+![Circuit Design Iteration 1 - Direct Wiring Without Breadboard](images/circuit-iteration-1.png)
 
-| ESP32 Pin | Pin # | Signal Net | Connected Component (Wokwi) |
-| :--- | :---: | :--- | :--- |
-| **`3V3`** | 2 | `+3.3V` | `3V3` Power Rail |
-| **`GND`** | 1, 15, 38 | `GND` | `GND` Ground Rail |
-| **`EN`** | 3 | `RESET` | `Pushbutton` (Reset) |
-| **`IO0`** | 25 | `BOOT_SW` | `Pushbutton` (Boot/Flash) |
-| **`TXD0` (`IO1`)** | 35 | `UART_TX` | Serial Monitor / UART TX |
-| **`RXD0` (`IO3`)** | 34 | `UART_RX` | Serial Monitor / UART RX |
-| **`IO34` (`ADC1`)** | 6 | `TURBIDITY_IN` | `Potentiometer` / `Photoresistor (LDR) Sensor` |
-| **`IO25`** | 10 | `US_TRIG` | `Ultrasonic Distance Sensor (HC-SR04)` (`TRIG`) |
-| **`IO26`** | 11 | `US_ECHO` | `Ultrasonic Distance Sensor (HC-SR04)` (`ECHO`) |
-| **`IO27`** | 12 | `SERVO_PWM` | `Servo` (`PWM`) |
-| **`IO14`** | 13 | `LED_GREEN` | `LED` (Green) |
-| **`IO32`** | 8 | `LED_BLUE` | `LED` (Blue) |
-| **`IO33`** | 9 | `LED_RED` | `LED` (Red) |
-| **`IO13`** | 16 | `CAL_BTN` | `Pushbutton` (Calibration) |
+#### Iteration 1 Pinout Mapping
 
-### Required Components & Functions
+| ESP32 Pin | Connected Component (Wokwi) |
+| :--- | :--- |
+| **`VIN` (`5V`)** | `Ultrasonic Distance Sensor (HC-SR04)` (`VCC`) & `Servo` (`V+`) |
+| **`3V3`** | `Potentiometer` (`VCC` — stands in for water clarity probe power) |
+| **`GND.1`** | `Ultrasonic Distance Sensor (HC-SR04)` (`GND`), `10 kΩ Resistor`, `Potentiometer` (`GND`) |
+| **`GND.2`** | `Servo` (`GND`), all 3 `LED`s (`C`), `Pushbutton` (`2.l`) |
+| **`D34` (`GPIO34`)** | `Potentiometer` (`SIG` — water clarity reading) |
+| **`D25` (`GPIO25`)** | `Ultrasonic Distance Sensor (HC-SR04)` (`TRIG`) |
+| **`D26` (`GPIO26`)** | `Ultrasonic Distance Sensor (HC-SR04)` (`ECHO` through `4.99 kΩ` / `10 kΩ` resistors) |
+| **`D27` (`GPIO27`)** | `Servo` (`PWM`) |
+| **`D14` (`GPIO14`)** | `LED` (Green) through `499 Ω` `Resistor` |
+| **`D32` (`GPIO32`)** | `LED` (Blue) through `499 Ω` `Resistor` |
+| **`D33` (`GPIO33`)** | `LED` (Red) through `499 Ω` `Resistor` |
+| **`D13` (`GPIO13`)** | `Pushbutton` (`1.l`) |
 
-| Component (Wokwi Term) | Wokwi Element ID | Qty | Function in Circuit |
-| :--- | :--- | :---: | :--- |
-| **`ESP32`** | `wokwi-esp32-devkit-v1` | 1 | Main 3.3V microcontroller reading sensor inputs and driving the dial and status LEDs |
-| **`Ultrasonic Distance Sensor (HC-SR04)`** | `wokwi-hc-sr04` | 1 | Non-contact ultrasonic sensor measuring remaining water level in the tank |
-| **`Potentiometer`** *(or **`Photoresistor (LDR) Sensor`**)* | `wokwi-potentiometer` / `wokwi-photoresistor-sensor` | 1 | Simulates the analog voltage output of the DIY IR LED and photodiode turbidity probe |
-| **`Servo`** | `wokwi-servo` | 1 | Actuates the physical wooden dial pointer across the `Full`, `Refill`, and `Clean Filter` gauge scale |
-| **`LED`** (Green, Blue, Red) | `wokwi-led` | 3 | Provides across-the-room color status indication (`Full`, `Refill`, `Clean Filter`) |
-| **`Pushbutton`** | `wokwi-pushbutton` | 3 | Tactile switches for `EN` (Reset), `IO0` (Boot/Flash), and baseline sensor calibration |
-| **`Resistor`** (`100 Ω`, `499 Ω`, `4.99 kΩ`, `10 kΩ`) | `wokwi-resistor` | 1 set | Current limiting for the LEDs, pull-up/pull-down networks, and `ECHO` 5V-to-3.3V voltage divider |
-| **`VCC` (`5V` / `3V3`) & `GND`** | Power Rails | 1 set | Simulates the external `5V` DC supply (servo/ultrasonic) and regulated `3.3V` logic rail |
+### Iteration 2: With Breadboard (Final for Proposal)
+The second and final design adds a `Half-Size Breadboard` so power and ground wires stay neat, resistors and LEDs plug in cleanly, and the circuit is easier to test and troubleshoot.
+
+![Circuit Design Iteration 2 - With Half-Size Breadboard](images/circuit-iteration-2.png)
+
+#### Iteration 2 Pinout Mapping
+
+| ESP32 Pin | Breadboard Rail / Strip | Connected Component (Wokwi) |
+| :--- | :--- | :--- |
+| **`VIN` (`5V`)** | Top `+` Rail (`tp.1`) | `Ultrasonic Distance Sensor (HC-SR04)` (`VCC`) & `Servo` (`V+`) |
+| **`3V3`** | Bottom `+` Rail (`bp.1`) | `Potentiometer` (`VCC` — stands in for water clarity probe power) |
+| **`GND.1` & `GND.2`** | Top & Bottom `-` Rails (`tn.1`, `bn.1`) | Shared ground for all sensors, `LED`s, `Pushbutton`, and `Servo` (linked at `tn.25`–`bn.25`) |
+| **`D34` (`GPIO34`)** | Direct Jumper | `Potentiometer` (`SIG` — water clarity reading) |
+| **`D25` (`GPIO25`)** | Direct Jumper | `Ultrasonic Distance Sensor (HC-SR04)` (`TRIG`) |
+| **`D26` (`GPIO26`)** | Top Strip (`6t.a`) | `Ultrasonic Distance Sensor (HC-SR04)` (`ECHO` through `4.99 kΩ` / `10 kΩ` resistors) |
+| **`D27` (`GPIO27`)** | Direct Jumper | `Servo` (`PWM`) |
+| **`D14` (`GPIO14`)** | Bottom Strip (`12b.j`) | `LED` (Green) through `499 Ω` `Resistor` (`Full / Clean`) |
+| **`D32` (`GPIO32`)** | Bottom Strip (`17b.j`) | `LED` (Blue) through `499 Ω` `Resistor` (`Refill`) |
+| **`D33` (`GPIO33`)** | Bottom Strip (`22b.j`) | `LED` (Red) through `499 Ω` `Resistor` (`Clean Filter`) |
+| **`D13` (`GPIO13`)** | Bottom Strip (`27b.j`) | `Pushbutton` (`1.l` to `2.l` on `GND` to save full/clean readings) |
+
+The final Wokwi layout is stored in [`diagram.json`](files/diagram.json) (**14 parts**, **43 connections**):
+
+* **Top Power Rows (`tp` / `tn`):** Share `5V` and `GND` with the `HC-SR04`, `Servo`, and the `4.99 kΩ` / `10 kΩ` resistors (which step the `5V` `ECHO` signal down to a safe `3.3V`) across columns `4`, `6`, and `8`.
+* **Bottom Power Rows (`bp` / `bn`):** Share `3.3V` and `GND` with the water clarity `Potentiometer`, the three status `LED`s with their `499 Ω` resistors, and the `Pushbutton` across columns `12`–`29`.
+
+### Required Components (Final Design)
+
+| COMPONENT | QUANTITY | PURPOSE |
+| :--- | :---: | :--- |
+| **`ESP32`** | 1 | Main controller that reads both sensors and controls the dial pointer and LEDs |
+| **`Half-Size Breadboard`** | 1 | Plug-in test board that shares `5V`, `3.3V`, and `GND` power and holds the resistors, LEDs, and button |
+| **`Ultrasonic Distance Sensor (HC-SR04)`** | 1 | Measures how far down the water surface is without touching the drinking water |
+| **`Potentiometer`** *(or **`Photoresistor (LDR) Sensor`**)* | 1 | Stands in for the DIY IR light-based probe that checks how clear or cloudy the water is |
+| **`Servo`** | 1 | Turns the wooden dial pointer between `Full`, `Refill`, and `Clean Filter` |
+| **`LED`** (Green, Blue, Red) | 3 | Lights up to show tank status from across the room |
+| **`Pushbutton`** | 1 | Saves the current water height and clarity as the "Full & Clean" starting point |
+| **`Resistor`** (`499 Ω`, `4.99 kΩ`, `10 kΩ`) | 5 | Three `499 Ω` resistors protect the LEDs; the `4.99 kΩ` and `10 kΩ` pair lowers `ECHO` from `5V` to `3.3V` |
+
+---
+
+## Simulation
+
+!!! note "Built-In Wokwi Features"
+    In Wokwi, the **Serial Monitor** is already built into the bottom screen panel—you do not add it as a part. It turns on whenever the code runs `Serial.begin(115200)`. Power pins (`VIN`, `3V3`, `GND`) and the `EN` / `BOOT` buttons are also built into the virtual `ESP32` board.
+
+### Library Needed (`libraries.txt`)
+Add this library in Wokwi's `libraries.txt` tab (or in the Arduino Library Manager). `Preferences.h` is already included with the `ESP32` board package:
+
+```text
+ESP32Servo
+```
+
+### Code (`sketch.ino`)
+Click the box below to expand or close the full `ESP32` program. It works the same way in Wokwi and on the custom milled PCB.
+
+??? note "Click to expand / close: ESP32 Code (sketch.ino)"
+    ```cpp
+    /*
+     * Dormitory Water Filter & Tank Monitor (DGI Fab Academy)
+     * Parts: ESP32-WROOM-32D, HC-SR04, DIY Water Clarity Probe, SG90 Servo, 3x LEDs, Setup Button
+     * Works in both Wokwi (diagram.json) and on the custom milled PCB
+     */
+
+    #include <ESP32Servo.h>
+    #include <Preferences.h>
+
+    // -------------------- Pin Numbers --------------------
+    const int PIN_US_TRIG    = 25;  // HC-SR04 Trigger
+    const int PIN_US_ECHO    = 26;  // HC-SR04 Echo (through 4.99k / 10k resistors for safe 3.3V)
+    const int PIN_CLARITY    = 34;  // Light sensor / water clarity probe (or Wokwi Potentiometer)
+    const int PIN_SERVO_DIAL = 27;  // SG90 Servo dial pointer
+    const int PIN_LED_GREEN  = 14;  // Green LED: Full & Clean
+    const int PIN_LED_BLUE   = 32;  // Blue LED: Refill Tank
+    const int PIN_LED_RED    = 33;  // Red LED: Clean Filter
+    const int PIN_BTN_SAVE   = 13;  // Button to save current water as "Full & Clean"
+
+    // -------------------- Tank & Sensor Limits --------------------
+    const float TANK_EMPTY_DIST_CM   = 30.0;  // Distance (cm) from lid to empty tank bottom
+    const float DEFAULT_FULL_DIST_CM = 4.0;   // Distance (cm) from lid to water when full (>3 cm gap)
+    const int   REFILL_LIMIT_PCT     = 25;    // Turn on Blue "Refill" LED at or below 25%
+
+    // Water clarity (0 to 4095): clear water gives a high number; cloudy water gives a low number
+    const int DEFAULT_CLEAN_READING  = 3200;  // Starting value for clean water
+    const int CLOUDY_DROP_LIMIT      = 700;   // Turn on Red "Clean Filter" LED if reading drops this much
+
+    // -------------------- Dial Pointer Angles --------------------
+    // Adjust (0-180) so the wooden pointer lines up with your laser-cut labels
+    const int ANGLE_FULL         = 145;  // Top-left: FULL
+    const int ANGLE_REFILL       = 175;  // Bottom-left: REFILL
+    const int ANGLE_CLEAN_FILTER = 35;   // Right: CLEAN FILTER
+
+    // -------------------- Saved Settings --------------------
+    Servo dialServo;
+    Preferences prefs;
+
+    float fullWaterDistCm   = DEFAULT_FULL_DIST_CM;
+    int   cleanWaterReading = DEFAULT_CLEAN_READING;
+    int   lastServoAngle    = -1;
+
+    unsigned long lastReadMs = 0;
+    const unsigned long READ_INTERVAL_MS = 500;  // Check sensors twice per second
+
+    // -------------------- Read Water Distance (Average of 5) --------------------
+    float readUltrasonicCm() {
+      float total = 0.0;
+      int validSamples = 0;
+
+      for (int i = 0; i < 5; i++) {
+        digitalWrite(PIN_US_TRIG, LOW);
+        delayMicroseconds(2);
+        digitalWrite(PIN_US_TRIG, HIGH);
+        delayMicroseconds(10);
+        digitalWrite(PIN_US_TRIG, LOW);
+
+        long duration = pulseIn(PIN_US_ECHO, HIGH, 30000);  // Wait up to 30 ms for echo
+        if (duration > 0) {
+          float cm = (duration * 0.0343f) / 2.0f;
+          total += cm;
+          validSamples++;
+        }
+        delay(15);
+      }
+
+      if (validSamples == 0) return TANK_EMPTY_DIST_CM;
+      return total / validSamples;
+    }
+
+    // -------------------- Read Water Clarity (Average of 10) --------------------
+    int readWaterClarity() {
+      long sum = 0;
+      for (int i = 0; i < 10; i++) {
+        sum += analogRead(PIN_CLARITY);
+        delay(2);
+      }
+      return sum / 10;
+    }
+
+    // -------------------- Move Dial Smoothly --------------------
+    void setDialAngle(int targetAngle) {
+      targetAngle = constrain(targetAngle, 0, 180);
+      // Skip tiny 1-degree changes so the servo does not shake or buzz
+      if (abs(targetAngle - lastServoAngle) >= 2) {
+        dialServo.write(targetAngle);
+        lastServoAngle = targetAngle;
+      }
+    }
+
+    // -------------------- Switch Status LEDs --------------------
+    void setStatusLeds(bool greenOn, bool blueOn, bool redOn) {
+      digitalWrite(PIN_LED_GREEN, greenOn ? HIGH : LOW);
+      digitalWrite(PIN_LED_BLUE,  blueOn  ? HIGH : LOW);
+      digitalWrite(PIN_LED_RED,   redOn   ? HIGH : LOW);
+    }
+
+    // -------------------- Save Current Water as "Full & Clean" --------------------
+    void saveStartingPoint() {
+      Serial.println("\n[SAVING] Recording current water height and clarity as FULL & CLEAN...");
+
+      // Blink all 3 LEDs to confirm
+      for (int i = 0; i < 3; i++) {
+        setStatusLeds(true, true, true);
+        delay(120);
+        setStatusLeds(false, false, false);
+        delay(120);
+      }
+
+      float measuredDist  = readUltrasonicCm();
+      int measuredClarity = readWaterClarity();
+
+      // Keep full distance safely away from the sensor's 2 cm blind spot
+      if (measuredDist >= 2.5f && measuredDist < (TANK_EMPTY_DIST_CM - 3.0f)) {
+        fullWaterDistCm = measuredDist;
+      }
+      if (measuredClarity > 500) {
+        cleanWaterReading = measuredClarity;
+      }
+
+      // Save to built-in memory so it stays after power off
+      prefs.begin("water-mon", false);
+      prefs.putFloat("fullDist", fullWaterDistCm);
+      prefs.putInt("cleanRead", cleanWaterReading);
+      prefs.end();
+
+      Serial.printf("[SAVED] Full Distance = %.1f cm | Clean Water Reading = %d\n\n",
+                    fullWaterDistCm, cleanWaterReading);
+    }
+
+    // -------------------- Setup --------------------
+    void setup() {
+      Serial.begin(115200);
+
+      pinMode(PIN_US_TRIG, OUTPUT);
+      pinMode(PIN_US_ECHO, INPUT);
+      pinMode(PIN_LED_GREEN, OUTPUT);
+      pinMode(PIN_LED_BLUE, OUTPUT);
+      pinMode(PIN_LED_RED, OUTPUT);
+      pinMode(PIN_BTN_SAVE, INPUT_PULLUP);
+
+      analogReadResolution(12);  // Reading range: 0 to 4095
+
+      // Load saved starting point (or use defaults)
+      prefs.begin("water-mon", true);
+      fullWaterDistCm   = prefs.getFloat("fullDist", DEFAULT_FULL_DIST_CM);
+      cleanWaterReading = prefs.getInt("cleanRead", DEFAULT_CLEAN_READING);
+      prefs.end();
+
+      // Start the SG90 servo
+      dialServo.setPeriodHertz(50);
+      dialServo.attach(PIN_SERVO_DIAL, 500, 2400);
+
+      // Quick startup test of all 3 LEDs and dial positions
+      setStatusLeds(true, false, false);
+      setDialAngle(ANGLE_FULL);
+      delay(350);
+      setStatusLeds(false, true, false);
+      setDialAngle(ANGLE_REFILL);
+      delay(350);
+      setStatusLeds(false, false, true);
+      setDialAngle(ANGLE_CLEAN_FILTER);
+      delay(350);
+      setStatusLeds(false, false, false);
+
+      Serial.println("=== Dormitory Water Filter & Tank Monitor Ready ===");
+      Serial.printf("Loaded -> Full Distance: %.1f cm | Clean Water Reading: %d\n",
+                    fullWaterDistCm, cleanWaterReading);
+    }
+
+    // -------------------- Main Loop --------------------
+    void loop() {
+      // Check if the save button is pressed
+      if (digitalRead(PIN_BTN_SAVE) == LOW) {
+        delay(50);  // Ignore quick button bounce
+        if (digitalRead(PIN_BTN_SAVE) == LOW) {
+          saveStartingPoint();
+          while (digitalRead(PIN_BTN_SAVE) == LOW) {
+            delay(10);  // Wait until the button is released
+          }
+        }
+      }
+
+      // Check sensors every half second
+      if (millis() - lastReadMs >= READ_INTERVAL_MS) {
+        lastReadMs = millis();
+
+        float distCm       = readUltrasonicCm();
+        int clarityReading = readWaterClarity();
+
+        // Turn distance into water percentage (0% empty, 100% full)
+        float clampedDist = constrain(distCm, fullWaterDistCm, TANK_EMPTY_DIST_CM);
+        int waterPct = map((long)(clampedDist * 10),
+                           (long)(TANK_EMPTY_DIST_CM * 10),
+                           (long)(fullWaterDistCm * 10),
+                           0, 100);
+        waterPct = constrain(waterPct, 0, 100);
+
+        bool filterDirty = (clarityReading < (cleanWaterReading - CLOUDY_DROP_LIMIT));
+        bool needsRefill = (waterPct <= REFILL_LIMIT_PCT);
+
+        String statusText;
+
+        // 1st priority: Dirty or cloudy water
+        if (filterDirty) {
+          setStatusLeds(false, false, true);    // Red LED
+          setDialAngle(ANGLE_CLEAN_FILTER);     // Dial -> CLEAN FILTER
+          statusText = "CLEAN FILTER (Water Is Cloudy)";
+        }
+        // 2nd priority: Low water level
+        else if (needsRefill) {
+          setStatusLeds(false, true, false);    // Blue LED
+          setDialAngle(ANGLE_REFILL);           // Dial -> REFILL
+          statusText = "REFILL TANK (Low Water)";
+        }
+        // Normal: Clean water and enough left
+        else {
+          setStatusLeds(true, false, false);    // Green LED
+          int gaugeAngle = map(waterPct, REFILL_LIMIT_PCT, 100, ANGLE_REFILL, ANGLE_FULL);
+          setDialAngle(gaugeAngle);
+          statusText = "FULL / CLEAN";
+        }
+
+        // Show live readings in the Serial Monitor
+        Serial.printf("Dist: %5.1f cm | Level: %3d%% | Clarity: %4d | Status: %s\n",
+                      distCm, waterPct, clarityReading, statusText.c_str());
+      }
+    }
+    ```
+
+### Testing
