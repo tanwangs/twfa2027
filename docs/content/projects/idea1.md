@@ -7,8 +7,6 @@ title: "Dormitory Water Filter & Tank Monitor"
 The Dormitory Water Filter & Tank Monitor is a smart lid made for student drinking water dispensers at in school dorms.
 Using an `ESP32-WROOM-32D`, a distance sensor, and a self made water clarity probe, it shows how much water is left and whether the filter needs cleaning.
 
-![Concept Sketch of the Dormitory Water Filter and Tank Monitor](images/water-monitor-sketch.png)
-
 ## Why I Selected It
  It solves an everyday boarding school problem by preventing empty dispensers and warning students before a dirty filter affects drinking water.
  Every component is already available in the Aesthetics Center and brings together laser cutting, 3D printing, molding and casting, and PCB milling in one project.
