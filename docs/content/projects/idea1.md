@@ -31,7 +31,7 @@ Using an `ESP32-WROOM-32D`, a distance sensor, and a self made water clarity pro
 
 This is the design for my project:
 
-![3-D Design Final](images/final.png)
+![3-D Design Final](images/final.jpeg)
 
 ![3-D Design Top](images/designtop.png)
 
@@ -49,11 +49,9 @@ This is the design for my project:
 ### Iteration 1: Direct Wiring (Without Breadboard)
 The first circuit connects every sensor, resistor, LED, and button straight to the `ESP32` pins with no breadboard.
 
-<<<<<<< HEAD
 ![Circuit Design Iteration 2 - With Half-Size Breadboard](images/design1.png)
-=======
+
 ![Circuit Design Iteration 1 - Direct Wiring Without Breadboard](images/design1.png)
->>>>>>> 304e78fad7efcf13c7d800eccdf187a454219066
 
 #### Iteration 1 Pinout Mapping
 
