@@ -13,12 +13,6 @@ Using an `ESP32-WROOM-32D`, a distance sensor, and a self made water clarity pro
 
 ---
 
-## Initial Sketches
-
-![Initial Sketch 1](images/initial-sketch-1.png)
-
----
-
 ## 3D Design
 
 ### What It Was Made Using
